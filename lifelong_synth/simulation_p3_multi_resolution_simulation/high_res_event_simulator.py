@@ -1434,7 +1434,7 @@ This event is a pre-planned key life milestone: **{ms_name}**
         other = []
         for m in history:
             eid = m.get("event_id", "")
-            if eid.startswith(event_period) or eid.startswith("INIT_MEM"):
+            if (not event_period or eid.startswith(f"{event_period}_")) or eid.startswith("INIT_MEM"):
                 relevant.append(m)
             else:
                 other.append(m)
@@ -1507,7 +1507,7 @@ This event is a pre-planned key life milestone: **{ms_name}**
         related = [
             {"event_id": eid, "summary": edata.get("summary", "")}
             for eid, edata in self.memory_base.get("previous_events", {}).items()
-            if eid.startswith(period_id)
+            if not period_id or eid.startswith(f"{period_id}_")
         ]
         if related:
             parts.append(f"Previous related events:\n{_json.dumps(related, ensure_ascii=False, indent=2)}")

@@ -618,12 +618,12 @@ class MemoryRetriever:
                 current_period_events = [
                     (eid, ev, s)
                     for eid, ev, s in events
-                    if eid.startswith(period_id)
+                    if eid.startswith(f"{period_id}_")
                 ]
                 cross_period_events = [
                     (eid, ev, s)
                     for eid, ev, s in events
-                    if not eid.startswith(period_id)
+                    if not eid.startswith(f"{period_id}_")
                 ]
 
                 if current_period_events:
@@ -833,7 +833,7 @@ class MemoryRetriever:
                 cross_events = [
                     (eid, ev, s)
                     for eid, ev, s in cross_events
-                    if not eid.startswith(period_id)
+                    if not eid.startswith(f"{period_id}_")
                 ]
                 if cross_events:
                     parts.append("Cross-period important events:")
