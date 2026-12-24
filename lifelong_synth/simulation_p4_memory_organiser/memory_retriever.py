@@ -201,9 +201,9 @@ class MemoryRetriever:
 
     def _index_event(self, event_id: str, event: EventRecord):
         """Index a single event for participant and co-occurrence lookup."""
-        for pid in event.participants:
+        pids = list(dict.fromkeys(event.participants))
+        for pid in pids:
             self._participant_index.setdefault(pid, []).append(event_id)
-        pids = event.participants
         for i in range(len(pids)):
             for j in range(i + 1, len(pids)):
                 key = tuple(sorted([pids[i], pids[j]]))
