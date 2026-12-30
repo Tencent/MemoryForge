@@ -1533,6 +1533,7 @@ class MemoryManager:
     def clear(self) -> None:
         """Clear all stored data (both structured and legacy)."""
         self._memory_base = MemoryBase()
+        self._reset_retriever()
         self._memories.clear()
         self._index.clear()
         self._embedding_store_path = None
