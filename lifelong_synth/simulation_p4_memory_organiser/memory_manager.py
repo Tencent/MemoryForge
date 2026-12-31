@@ -237,6 +237,7 @@ class MemoryManager:
         # Also remove associated events
         for event_id in record.events:
             self._memory_base.previous_events.pop(event_id, None)
+        self._reset_retriever()
         logger.debug(
             f"Life period removed: {period_id} "
             f"(along with {len(record.events)} events)"
@@ -434,6 +435,7 @@ class MemoryManager:
         for period in self._memory_base.previous_life_period.values():
             if event_id in period.events:
                 period.events.remove(event_id)
+        self._reset_retriever()
         logger.debug(f"Event removed: {event_id}")
         return True
 
